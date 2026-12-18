@@ -1,0 +1,61 @@
+{
+  "name": "markdown-preview-lightbox",
+  "displayName": "Markdown Preview Lightbox",
+  "description": "Click any image, SVG or Mermaid diagram in the built-in Markdown preview to open a zoomable, pannable lightbox. Works in VS Code, Cursor, Windsurf and VSCodium.",
+  "version": "0.1.0",
+  "publisher": "shitan-677",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "image",
+    "zoom",
+    "lightbox",
+    "viewer",
+    "mermaid",
+    "svg",
+    "pan",
+    "cursor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShiTan-677/markdown-preview-lightbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ShiTan-677/markdown-preview-lightbox/issues"
+  },
+  "homepage": "https://github.com/ShiTan-677/markdown-preview-lightbox#readme",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "markdown.previewScripts": [
+      "./media/lightbox.js"
+    ],
+    "markdown.previewStyles": [
+      "./media/lightbox.css"
+    ]
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

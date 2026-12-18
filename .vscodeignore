@@ -1,0 +1,9 @@
+.github/**
+.vscode/**
+node_modules/**
+test/**
+images/icon.svg
+*.vsix
+.gitignore
+package-lock.json
+images/screenshot.png

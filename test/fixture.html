@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Test fixture that mimics the DOM of VS Code's built-in Markdown preview. -->
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../media/lightbox.css">
+<style>
+  body.vscode-body { margin: 0; padding: 0 26px; font-family: -apple-system, sans-serif; background: #ffffff; color: #1f1f1f; }
+  .markdown-body img { max-width: 100%; max-height: 100%; }
+  .mermaid svg { max-width: 420px; }
+</style>
+</head>
+<body class="vscode-body vscode-light">
+<div class="markdown-body" dir="auto">
+  <h1 class="code-line" data-line="0">Lightbox fixture</h1>
+  <p class="code-line" data-line="2"><img id="big" alt="Big raster chart" width="360"></p>
+  <p class="code-line" data-line="4">Tiny icon <img id="tiny" width="16" height="16"> and a linked image
+    <a href="https://example.com"><img id="linked" width="120"></a></p>
+  <div class="mermaid code-line" data-line="6">
+    <svg id="mermaid-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="100%" style="max-width: 800px;" aria-label="Flow diagram">
+      <style>#mermaid-1 .node rect{fill:#eef3ff;stroke:#3b6fd8;stroke-width:2px}#mermaid-1 text{font:20px sans-serif;fill:#1f1f1f}</style>
+      <g class="node"><rect x="20" y="110" width="180" height="80" rx="8"/><text x="62" y="157">Markdown</text></g>
+      <g class="node"><rect x="310" y="110" width="180" height="80" rx="8"/><text x="356" y="157">Preview</text></g>
+      <g class="node"><rect x="600" y="110" width="180" height="80" rx="8"/><text x="638" y="157">Lightbox</text></g>
+      <path d="M200 150H310M490 150H600" stroke="#3b6fd8" stroke-width="3"/>
+    </svg>
+  </div>
+  <p class="code-line" data-line="8"><img id="second" alt="Second image" width="240"></p>
+  <div class="code-line" data-line="10"></div>
+</div>
+<script>
+  // Generated test images (2400x1600 detailed raster, small ones for icons).
+  function makeImage(w, h, hue, label) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, `hsl(${hue},70%,92%)`);
+    grad.addColorStop(1, `hsl(${hue + 60},70%,80%)`);
+    g.fillStyle = grad; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1;
+    for (let x = 0; x < w; x += 40) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, h); g.stroke(); }
+    for (let y = 0; y < h; y += 40) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(w, y + .5); g.stroke(); }
+    g.strokeStyle = `hsl(${hue},70%,40%)`; g.lineWidth = Math.max(2, w / 400);
+    g.beginPath();
+    for (let x = 0; x <= w; x += 4) { const y = h / 2 + Math.sin(x / (w / 12)) * h / 4 + Math.sin(x / 17) * h / 40; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke();
+    g.fillStyle = '#222'; g.font = `${Math.max(10, w / 30)}px sans-serif`;
+    g.fillText(label, w / 30, w / 20);
+    g.font = '11px monospace';
+    for (let i = 0; i < 30; i++) g.fillText('tiny detail text #' + i, 60 + (i % 6) * 380, h - 300 + Math.floor(i / 6) * 40);
+    return c.toDataURL('image/png');
+  }
+  document.getElementById('big').src = makeImage(2400, 1600, 210, 'Big raster 2400×1600');
+  document.getElementById('second').src = makeImage(900, 600, 20, 'Second 900×600');
+  document.getElementById('tiny').src = makeImage(16, 16, 120, '');
+  document.getElementById('linked').src = makeImage(240, 160, 300, 'linked');
+
+  // Mimic the preview's own double-click-to-editor handler.
+  window.__previewDblClicks = 0;
+  document.addEventListener('dblclick', () => { window.__previewDblClicks++; });
+</script>
+<script src="../media/lightbox.js" async></script>
+</body>
+</html>

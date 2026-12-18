@@ -1,0 +1,166 @@
+/* Markdown Preview Lightbox — MIT License */
+
+/* Hint that images / diagrams in the preview can be opened. */
+.markdown-body img:not(a img),
+.markdown-body .mermaid svg,
+.markdown-body pre.mermaid svg {
+  cursor: zoom-in;
+}
+
+.mpl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(0, 0, 0, 0.86);
+  opacity: 0;
+  transition: opacity 0.14s ease-out;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  overscroll-behavior: contain;
+}
+.mpl-overlay.mpl-open {
+  opacity: 1;
+}
+
+.mpl-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.mpl-stage.mpl-grabbing {
+  cursor: grabbing;
+}
+
+.mpl-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 50%;
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+  line-height: 0;
+}
+.mpl-content.mpl-anim {
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+.mpl-content img,
+.mpl-content svg {
+  display: block;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+}
+.mpl-content.mpl-pixelated img {
+  image-rendering: pixelated;
+}
+
+.mpl-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  max-width: min(80vw, 720px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.72);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.mpl-caption[hidden] {
+  display: none;
+}
+
+.mpl-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: rgba(28, 28, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  color: #f0f0f0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.mpl-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.mpl-group + .mpl-group {
+  padding-left: 6px;
+  margin-left: 2px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.mpl-group[hidden] {
+  display: none;
+}
+.mpl-group[hidden] + .mpl-group {
+  padding-left: 0;
+  margin-left: 0;
+  border-left: none;
+}
+
+.mpl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mpl-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.mpl-btn:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+.mpl-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mpl-btn:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #3794ff);
+  outline-offset: -2px;
+}
+.mpl-pct {
+  min-width: 52px;
+  font-variant-numeric: tabular-nums;
+}
+.mpl-counter {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpl-overlay,
+  .mpl-content.mpl-anim {
+    transition: none;
+  }
+}

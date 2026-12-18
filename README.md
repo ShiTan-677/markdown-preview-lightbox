@@ -45,6 +45,13 @@ Already-open previews need to be closed and reopened (or run **Developer: Reload
 ## Notes
 
 - Only the **built-in** Markdown preview is supported. Extensions that ship their own preview (e.g. Markdown Preview Enhanced) are not affected.
+- **Cursor** opens `.md` files in its own *Markdown Editor* by default (the rich/raw toggle at the top right). That editor is drawn inside Cursor's own UI rather than in a webview, and extensions can't change it, so the lightbox can't work there. Either open the built-in preview with `Cmd/Ctrl+Shift+V` from a plain text editor, or make the built-in preview the default for Markdown files:
+
+  ```json
+  "workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" }
+  ```
+
+  Use **Open Source** (top right) or **Reopen Editor With…** to edit.
 - Mermaid diagrams need a Mermaid extension for the built-in preview, e.g. [Markdown Preview Mermaid Support](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid).
 - Opening an image takes the first click, so double-clicking an image no longer jumps to the editor. Double-clicking text still does.
 

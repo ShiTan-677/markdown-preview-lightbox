@@ -45,6 +45,13 @@
 ## 说明
 
 - 只支持**自带**的 Markdown 预览。自己另做一套预览的扩展（比如 Markdown Preview Enhanced）不受影响。
+- **Cursor** 默认用它自己的 *Markdown Editor* 打开 `.md`（右上角可以切换渲染/源码的那个）。这个编辑器画在 Cursor 主界面里，不在网页容器里，扩展改不了它，所以看大图在里面用不了。两个办法：在纯文本编辑器里按 `Cmd/Ctrl+Shift+V` 打开自带预览；或者把自带预览设为 `.md` 的默认打开方式：
+
+  ```json
+  "workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" }
+  ```
+
+  要编辑时点右上角「打开源文件」，或用「重新打开编辑器的方式…」。
 - 要在自带预览里显示 Mermaid 图，需要装一个 Mermaid 扩展，比如 [Markdown Preview Mermaid Support](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid)。
 - 单击图片就会打开看大图，所以双击图片不再跳回编辑器；双击文字仍然会跳。
 
